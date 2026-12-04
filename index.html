@@ -558,13 +558,17 @@ textarea.f{height:74px;padding:10px 12px;resize:vertical}
 .tlc.today.wkend{background:color-mix(in srgb,#ff7a1a 9%,var(--card))}
 [data-dark] .gh.today{background:linear-gradient(180deg,#3b2410,#2a1a0c)}
 [data-dark] .tlc.today,[data-dark] .cell.today{background:color-mix(in srgb,#ff7a1a 12%,var(--card))}
+.tl,.grid{grid-template-columns:clamp(124px,13vw,190px) repeat(7,minmax(104px,1fr));min-width:860px}
+.hstat{display:none!important}
+@media (min-width:701px){.hero{padding-bottom:20px}}
+.hero{padding-bottom:16px}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2563ff"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=1.0.1"></script>
-<script>window.APP_VERSION="1.0.1"</script>
+<script src="firebase-config.js?v=1.0.2"></script>
+<script>window.APP_VERSION="1.0.2"</script>
 <style>
 #gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 100% -10%,#fff0cf,transparent 70%),radial-gradient(800px 500px at 0 -10%,#dcebff,transparent 70%),#f6f9ff;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#0f1b3d}
 #gate[hidden]{display:none}
@@ -582,7 +586,7 @@ textarea.f{height:74px;padding:10px 12px;resize:vertical}
 #upd,.upd{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:300;background:#0f1b3d;color:#fff;border-radius:16px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 36px #0f1b3d4d;font:600 14px 'Be Vietnam Pro',system-ui,sans-serif}.upd button{height:36px;border:0;border-radius:11px;padding:0 14px;background:linear-gradient(135deg,#2563ff,#3b9bff);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .gspin{width:28px;height:28px;border-radius:50%;border:3px solid #dce6f7;border-top-color:#2563ff;animation:gs 0.8s linear infinite;justify-self:center}@keyframes gs{to{transform:rotate(360deg)}}
 </style>
-<script src="web-shim.js?v=1.0.1"></script>
+<script src="web-shim.js?v=1.0.2"></script>
 </head>
 <body>
 <div id="gate"><div class="gcard" id="gcard"><div class="gspin"></div></div></div>
@@ -594,7 +598,7 @@ textarea.f{height:74px;padding:10px 12px;resize:vertical}
       <div class="hrow"><span class="nb"><button class="hbtn nbell" id="nBell" aria-label="Thông báo"><span class="ic" data-ic="bell" data-s="16"></span>Thông báo<span class="ncnt" id="nCnt" hidden></span></button><div class="npanel" id="nPanel" hidden></div></span><span class="onw"><button class="onl" id="onl" hidden aria-label="Đang hoạt động"></button><div class="onp" id="onp" hidden></div></span></div>
     </div>
     <div class="hside"><div class="hrow hacts"><span class="role" id="myRole" hidden></span><span class="urw"><button class="hbtn ur" id="uBtn" disabled aria-label="Hoàn tác"><span class="ic" data-ic="undo" data-s="15"></span><span id="uCnt"></span></button><button class="hbtn ur" id="rBtn" disabled aria-label="Làm lại"><span class="ic" data-ic="redo" data-s="15"></span></button></span><button class="hbtn" id="hBtn" hidden><span class="ic" data-ic="hist" data-s="15"></span>Lịch sử</button><button class="hbtn" id="wOut" title="Đăng xuất"><span class="ic" data-ic="out" data-s="15"></span>Đăng xuất</button><button class="hbtn" id="bSet" hidden><span class="ic" data-ic="gear" data-s="15"></span>Cài đặt &amp; phân quyền<span class="ncnt" id="rqCnt" hidden></span></button></div><div class="stats" id="stats"></div></div>
-    <div class="hstat"><span class="sync" id="sync" style="font-size:13px;color:#e3eeff"><i></i><span>Đang kết nối…</span></span><span id="meLine" style="font-size:13px;color:#e3eeff"></span><span id="bkSt" class="bkst" hidden></span><button class="hout" id="wOut2" type="button" style="background:#ffffff26;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:2px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;pointer-events:auto">Đăng xuất / đổi tài khoản</button></div>
+    <div class="hstat"><span class="sync" id="sync" style="font-size:13px;color:#e3eeff"><i></i><span>Đang kết nối…</span></span><span id="meLine" style="font-size:13px;color:#e3eeff"></span><span id="bkSt" class="bkst" hidden></span></div>
   </header>
 
   <div class="bar">
@@ -1853,7 +1857,7 @@ ${JSON.stringify(data)}`;
 function applyAI(){const b=board();if(!b||!canEditB(b))return;const sel=aiPlan.filter(x=>aiSel.has(x.cid));if(!sel.length)return;
   histGrp=[];let n=0;try{for(const x of sel){const{bid,tid,t}=getT(x.cid);if(!t)continue;const n0=spanDays(tS(t),t.date),nt={...t,start:add(x.date,-(n0-1))<x.date?add(x.date,-(n0-1)):x.date,date:x.date,who:x.who||t.who,up:Date.now(),upBy:meId||''};delete nt.cid;delete nt.bid;setTask(bid,tid,nt);n++}}finally{histGroupEnd('xếp lại '+n+' việc bằng AI')}
   closeAI();toast('Đã xếp lại '+n+' việc',doUndo,'Hoàn tác')}
-$('aiClose').onclick=closeAI;$('wOut').title='Đăng xuất · phiên bản '+(window.APP_VERSION||'');$('wOut').onclick=$('wOut2').onclick=()=>{if(confirm('Đăng xuất khỏi Tát Fờ Lâu để dùng tài khoản khác?'))window.__webSignOut&&window.__webSignOut()};$('aiScrim').addEventListener('click',e=>{if(e.target.id==='aiScrim')closeAI()});
+$('aiClose').onclick=closeAI;$('wOut').title='Đăng xuất · phiên bản '+(window.APP_VERSION||'');$('wOut').onclick=()=>{if(confirm('Đăng xuất khỏi Tát Fờ Lâu để dùng tài khoản khác?'))window.__webSignOut&&window.__webSignOut()};$('aiScrim').addEventListener('click',e=>{if(e.target.id==='aiScrim')closeAI()});
 $('aiRun').onclick=runAI;$('aiQuick').onclick=()=>{setPlan(aiQuickPlan().filter(x=>{const t=findTask(x.cid);return t&&t.date!==x.date}),'Xếp nhanh theo sức chứa ước tính của từng người: việc chờ duyệt trước, rồi theo mức ưu tiên, gom cùng game; mỗi ngày không vượt số điểm người đó thường làm.');$('aiStat').textContent=''};
 $('aiWd').addEventListener('change',()=>{try{localStorage.setItem('team.aiWd',$('aiWd').checked?'1':'0')}catch(e){}});
 for(const id of['aiFrom','aiScope','aiWd'])$(id).addEventListener('change',()=>{aiPlan=[];$('aiOut').innerHTML='';drawAICap()});

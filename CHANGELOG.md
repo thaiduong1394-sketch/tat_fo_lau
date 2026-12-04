@@ -1,8 +1,12 @@
 # Nhật ký cập nhật – Tát Fờ Lâu (website)
 
+## 1.0.2 – 04/12/2026
+- Bỏ hẳn dòng trạng thái ở góc dưới khung đầu trang (đồng bộ, tên, sao lưu, đăng xuất). Đăng xuất dùng nút Đăng xuất ở góc trên bên phải.
+- Bảng tuần co giãn vừa màn hình nhỏ hơn: cột Chủ nhật và task ở cuối tuần không còn bị cắt.
+
 ## 1.0.1 – 04/12/2026
 - Bản sao lưu: thêm nút "Nhập từ file sao lưu (.json)" để đưa dữ liệu từ bản thử trong Claude (bảng và Lúa) sang website.
-- Thêm nút "Đăng xuất / đổi tài khoản" ở góc dưới khung đầu trang; màn hình đang tải hoặc báo lỗi cũng có nút đăng xuất.
+- Màn hình đang tải hoặc báo lỗi có thêm nút "Đăng xuất, dùng tài khoản khác" (nút Đăng xuất chính vẫn ở hàng nút góc trên bên phải).
 - Không cần dán lại firestore.rules.
 
 ## 1.0.0 – 04/12/2026
