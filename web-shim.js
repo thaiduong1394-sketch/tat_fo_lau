@@ -126,7 +126,7 @@
     const db = { collection: p => wcol(fs.collection(p)), doc: p => wdoc(fs.doc(p)) };
 
     const user = {
-      me: async () => ({ id: u.uid, name: meProf.name, avatarUrl: meProf.avatarUrl || avSvg(meProf.name, meProf.color), color: meProf.color, isOwner: isOwn }),
+      me: async () => ({ id: u.uid, name: meProf.name, email: u.email || '', avatarUrl: meProf.avatarUrl || avSvg(meProf.name, meProf.color), color: meProf.color, isOwner: isOwn, web: true }),
       id: async () => u.uid,
       can: async () => true,
       profiles: async ids => { const o = {}; for (const id of ids) if (profiles[id]) o[id] = profiles[id]; return o },
