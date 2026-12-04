@@ -563,8 +563,8 @@ textarea.f{height:74px;padding:10px 12px;resize:vertical}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=1.0.0"></script>
-<script>window.APP_VERSION="1.0.0"</script>
+<script src="firebase-config.js?v=1.0.1"></script>
+<script>window.APP_VERSION="1.0.1"</script>
 <style>
 #gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 100% -10%,#fff0cf,transparent 70%),radial-gradient(800px 500px at 0 -10%,#dcebff,transparent 70%),#f6f9ff;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#0f1b3d}
 #gate[hidden]{display:none}
@@ -582,7 +582,7 @@ textarea.f{height:74px;padding:10px 12px;resize:vertical}
 #upd,.upd{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:300;background:#0f1b3d;color:#fff;border-radius:16px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 36px #0f1b3d4d;font:600 14px 'Be Vietnam Pro',system-ui,sans-serif}.upd button{height:36px;border:0;border-radius:11px;padding:0 14px;background:linear-gradient(135deg,#2563ff,#3b9bff);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .gspin{width:28px;height:28px;border-radius:50%;border:3px solid #dce6f7;border-top-color:#2563ff;animation:gs 0.8s linear infinite;justify-self:center}@keyframes gs{to{transform:rotate(360deg)}}
 </style>
-<script src="web-shim.js?v=1.0.0"></script>
+<script src="web-shim.js?v=1.0.1"></script>
 </head>
 <body>
 <div id="gate"><div class="gcard" id="gcard"><div class="gspin"></div></div></div>
@@ -594,7 +594,7 @@ textarea.f{height:74px;padding:10px 12px;resize:vertical}
       <div class="hrow"><span class="nb"><button class="hbtn nbell" id="nBell" aria-label="Thông báo"><span class="ic" data-ic="bell" data-s="16"></span>Thông báo<span class="ncnt" id="nCnt" hidden></span></button><div class="npanel" id="nPanel" hidden></div></span><span class="onw"><button class="onl" id="onl" hidden aria-label="Đang hoạt động"></button><div class="onp" id="onp" hidden></div></span></div>
     </div>
     <div class="hside"><div class="hrow hacts"><span class="role" id="myRole" hidden></span><span class="urw"><button class="hbtn ur" id="uBtn" disabled aria-label="Hoàn tác"><span class="ic" data-ic="undo" data-s="15"></span><span id="uCnt"></span></button><button class="hbtn ur" id="rBtn" disabled aria-label="Làm lại"><span class="ic" data-ic="redo" data-s="15"></span></button></span><button class="hbtn" id="hBtn" hidden><span class="ic" data-ic="hist" data-s="15"></span>Lịch sử</button><button class="hbtn" id="wOut" title="Đăng xuất"><span class="ic" data-ic="out" data-s="15"></span>Đăng xuất</button><button class="hbtn" id="bSet" hidden><span class="ic" data-ic="gear" data-s="15"></span>Cài đặt &amp; phân quyền<span class="ncnt" id="rqCnt" hidden></span></button></div><div class="stats" id="stats"></div></div>
-    <div class="hstat"><span class="sync" id="sync" style="font-size:13px;color:#e3eeff"><i></i><span>Đang kết nối…</span></span><span id="meLine" style="font-size:13px;color:#e3eeff"></span><span id="bkSt" class="bkst" hidden></span></div>
+    <div class="hstat"><span class="sync" id="sync" style="font-size:13px;color:#e3eeff"><i></i><span>Đang kết nối…</span></span><span id="meLine" style="font-size:13px;color:#e3eeff"></span><span id="bkSt" class="bkst" hidden></span><button class="hout" id="wOut2" type="button" style="background:#ffffff26;border:1px solid #ffffff55;color:#fff;border-radius:999px;padding:2px 10px;font:inherit;font-size:11.5px;font-weight:700;cursor:pointer;pointer-events:auto">Đăng xuất / đổi tài khoản</button></div>
   </header>
 
   <div class="bar">
@@ -674,7 +674,7 @@ textarea.f{height:74px;padding:10px 12px;resize:vertical}
 <div class="scrim" id="bkScrim"><div class="sheet hsh" role="dialog" aria-label="Bản sao lưu">
   <div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;display:flex;gap:8px;align-items:center;flex:1"><span class="ic" data-ic="hist" data-s="20"></span><span id="bkTitle">Bản sao lưu</span></h2><button type="button" class="btn" id="bkClose">Đóng</button></div>
   <p class="meta" style="margin:0">Tự động sao lưu lên đám mây khoảng 20 giây sau mỗi lần chỉnh sửa, giữ 30 bản gần nhất. Khôi phục sẽ đưa dữ liệu về đúng thời điểm đó – bản hiện tại cũng được sao lưu trước, nên có thể quay lại.</p>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn pri" id="bkNow"><span class="ic" data-ic="up2" data-s="15"></span>Sao lưu ngay</button><span class="meta" id="bkInfo" style="align-self:center"></span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn pri" id="bkNow"><span class="ic" data-ic="up2" data-s="15"></span>Sao lưu ngay</button><button type="button" class="btn" id="bkImp"><span class="ic" data-ic="dl" data-s="15"></span>Nhập từ file sao lưu (.json)</button><input type="file" id="bkFile" accept=".json,application/json" hidden><span class="meta" id="bkInfo" style="align-self:center"></span></div>
   <div id="bkList" class="hlist"></div></div></div>
 <div class="scrim" id="hScrim"><div class="sheet hsh" role="dialog" aria-label="Lịch sử task đã xoá">
   <div style="display:flex;align-items:center;gap:8px"><h2 style="margin:0;display:flex;gap:8px;align-items:center;flex:1"><span class="ic" data-ic="hist" data-s="20"></span>Lịch sử – task đã xoá</h2><button type="button" class="btn" id="hClose">Đóng</button></div>
@@ -906,7 +906,7 @@ async function bkWrite(col,key,snap,meta){const id=key+'_'+Date.now().toString(3
   const ir=col.doc('idx_'+key);let L={};try{const g=await ir.get();if(g.exists){const v=g.data();L=(v&&v.list)||{}}}catch(e){}
   L[id]={at:body.at,by:body.by,n:meta.n||0};const ids=Object.keys(L).sort((a,b)=>L[b].at-L[a].at),rm=ids.slice(BK_KEEP);for(const x of rm)delete L[x];
   await ir.set({list:L,up:Date.now()});bkIdx[key]=L;for(const x of rm)col.doc(x).delete().catch(()=>{});return id}
-const snapBoard=bid=>({board:boards[bid]||null,tasks:tasksBy[bid]||{}});
+const snapBoard=bid=>{const ts=tasksBy[bid]||{},nm2={};for(const t of Object.values(ts))for(const id of[t.who,t.ord,t.by])if(id&&!nm2[id])nm2[id]=nm(id).replace(' (bạn)','');return{board:boards[bid]||null,tasks:ts,names:nm2}};
 const snapLua=()=>({rows:mRows,cfg:mCfg});
 async function bkRun(){clearTimeout(bkT);bkT=null;if(LOCAL||!DB)return;const list=[...bkDirty],lua=bkLua;bkDirty.clear();bkLua=false;if(!list.length&&!lua)return;bkShow('run');
   try{for(const bid of list){const b=boards[bid];if(!b)continue;await bkWrite(bkCol(),bid,snapBoard(bid),{bid,name:String(b.name||'').slice(0,60),n:Object.keys(tasksBy[bid]||{}).length})}
@@ -938,6 +938,22 @@ async function bkDownload(id){let snap;try{snap=await bkGet(id)}catch(e){toast('
   const blob=new Blob([JSON.stringify(snap,null,1)],{type:'application/json'});const C=window.claude;let dl=null;try{dl=C&&C.use?await C.use('downloads'):null}catch(e){}if(dl){try{await dl.save({filename:name,data:blob});toast('Đã lưu '+name)}catch(e){toast(e&&e.code==='declined'?'Đã huỷ tải file':'Chưa tải được file')}return}if(!LOCAL){toast('Trình xem này chưa cho tải file');return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000)}
 $('bkClose').onclick=()=>{$('bkScrim').classList.remove('on');bkCtx=null};$('bkScrim').addEventListener('click',e=>{if(e.target.id==='bkScrim'){$('bkScrim').classList.remove('on');bkCtx=null}});
+$('bkImp').onclick=()=>{$('bkFile').value='';$('bkFile').click()};
+$('bkFile').onchange=async()=>{const f=$('bkFile').files[0];if(!f||!bkCtx)return;let snap;try{snap=JSON.parse(await f.text())}catch(e){toast('File không đọc được – hãy chọn file .json tải từ "Bản sao lưu"');return}
+  const known=id=>!!id&&(id===meId||!!members[id]||!!names[id]);bkBusy=true;try{
+  if(bkCtx.kind==='lua'){if(!snap.rows){toast('Đây không phải file sao lưu của Lúa');return}await bkWrite(mBk,'lua',snapLua(),{n:Object.keys(mRows).length,pre:1});let n=0;
+    for(const[id0,r]of Object.entries(snap.rows)){mRows[id0]=r;const body=JSON.parse(JSON.stringify(r));q2('m/'+id0,()=>mCol.doc(id0).set(body));n++}
+    if(snap.cfg){mCfg=mCfg||{games:[],types:[],people:[]};for(const k of['games','types','people']){const cur=mCfg[k]||[],add=(snap.cfg[k]||[]).filter(x=>!cur.some(y=>JSON.stringify(y)===JSON.stringify(x)));mCfg[k]=cur.concat(add)}
+      const body={games:L2O(mCfg.games||[]),types:L2O(mCfg.types||[]),people:L2O(mCfg.people||[])};q2('m/cfg',()=>mCol.doc('cfg').set(body))}
+    render();toast('Đã nhập '+n+' dòng vào Lúa')}
+  else{const bid=bkCtx.bid,b=boards[bid];if(!b||!canAdmin(b)){toast('Chỉ quản lý bảng mới nhập được');return}if(!snap.tasks){toast('Đây không phải file sao lưu của bảng');return}
+    await bkWrite(bkCol(),bid,snapBoard(bid),{bid,name:String(b.name||'').slice(0,60),n:Object.keys(tasksBy[bid]||{}).length,pre:1});
+    const cur=tasksBy[bid]=tasksBy[bid]||{};let n=0;quietEv=true;
+    try{for(const[tid,t0]of Object.entries(snap.tasks)){const t=JSON.parse(JSON.stringify(t0));delete t.cid;delete t.bid;
+      const N=snap.names||{},own=snap.board&&snap.board.owner;if(t.who&&!known(t.who)){if(t.who===own||!N[t.who])t.who=meId;else{t.desc=((t.desc||'')+'\n(Người làm cũ: '+N[t.who]+')').trim();t.who=''}}if(t.ord&&!known(t.ord)){if(t.ord===own)t.ord=meId;else{if(!t.ordTxt&&N[t.ord])t.ordTxt=N[t.ord];t.ord=''}}if(!known(t.by))t.by=meId||'';t.upBy=meId||'';t.up=Date.now();
+      cur[tid]=t;const body=JSON.parse(JSON.stringify(t));q2(bid+'/'+tid,()=>tcol(bid).doc(tid).set(body));n++}}finally{quietEv=false}
+    render();toast('Đã nhập '+n+' task vào bảng “'+b.name+'”')}
+  }finally{bkBusy=false}if(bkCtx.kind==='lua')bkLua=true;else bkDirty.add(bkCtx.bid);bkSched()};
 $('bkNow').onclick=async()=>{if(!bkCtx)return;if(bkCtx.kind==='lua')bkLua=true;else bkDirty.add(bkCtx.bid);await bkRun()};
 $('bkList').addEventListener('click',e=>{const r=e.target.closest('[data-bkres]');if(r){if(r.dataset.sure!=='1'){r.dataset.sure='1';r.textContent='Bấm lần nữa để khôi phục';setTimeout(()=>{if(r.isConnected){r.dataset.sure='';r.innerHTML=ico('undo',15,2.6)+'Khôi phục'}},4000);return}r.disabled=true;r.textContent='Đang khôi phục…';bkRestore(r.dataset.bkres);return}
   const d=e.target.closest('[data-bkdl]');if(d)bkDownload(d.dataset.bkdl)});
@@ -1837,7 +1853,7 @@ ${JSON.stringify(data)}`;
 function applyAI(){const b=board();if(!b||!canEditB(b))return;const sel=aiPlan.filter(x=>aiSel.has(x.cid));if(!sel.length)return;
   histGrp=[];let n=0;try{for(const x of sel){const{bid,tid,t}=getT(x.cid);if(!t)continue;const n0=spanDays(tS(t),t.date),nt={...t,start:add(x.date,-(n0-1))<x.date?add(x.date,-(n0-1)):x.date,date:x.date,who:x.who||t.who,up:Date.now(),upBy:meId||''};delete nt.cid;delete nt.bid;setTask(bid,tid,nt);n++}}finally{histGroupEnd('xếp lại '+n+' việc bằng AI')}
   closeAI();toast('Đã xếp lại '+n+' việc',doUndo,'Hoàn tác')}
-$('aiClose').onclick=closeAI;$('wOut').title='Đăng xuất · phiên bản '+(window.APP_VERSION||'');$('wOut').onclick=()=>{if(confirm('Đăng xuất khỏi Tát Fờ Lâu?'))window.__webSignOut&&window.__webSignOut()};$('aiScrim').addEventListener('click',e=>{if(e.target.id==='aiScrim')closeAI()});
+$('aiClose').onclick=closeAI;$('wOut').title='Đăng xuất · phiên bản '+(window.APP_VERSION||'');$('wOut').onclick=$('wOut2').onclick=()=>{if(confirm('Đăng xuất khỏi Tát Fờ Lâu để dùng tài khoản khác?'))window.__webSignOut&&window.__webSignOut()};$('aiScrim').addEventListener('click',e=>{if(e.target.id==='aiScrim')closeAI()});
 $('aiRun').onclick=runAI;$('aiQuick').onclick=()=>{setPlan(aiQuickPlan().filter(x=>{const t=findTask(x.cid);return t&&t.date!==x.date}),'Xếp nhanh theo sức chứa ước tính của từng người: việc chờ duyệt trước, rồi theo mức ưu tiên, gom cùng game; mỗi ngày không vượt số điểm người đó thường làm.');$('aiStat').textContent=''};
 $('aiWd').addEventListener('change',()=>{try{localStorage.setItem('team.aiWd',$('aiWd').checked?'1':'0')}catch(e){}});
 for(const id of['aiFrom','aiScope','aiWd'])$(id).addEventListener('change',()=>{aiPlan=[];$('aiOut').innerHTML='';drawAICap()});

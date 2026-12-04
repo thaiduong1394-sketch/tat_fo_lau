@@ -1,5 +1,10 @@
 # Nhật ký cập nhật – Tát Fờ Lâu (website)
 
+## 1.0.1 – 04/12/2026
+- Bản sao lưu: thêm nút "Nhập từ file sao lưu (.json)" để đưa dữ liệu từ bản thử trong Claude (bảng và Lúa) sang website.
+- Thêm nút "Đăng xuất / đổi tài khoản" ở góc dưới khung đầu trang; màn hình đang tải hoặc báo lỗi cũng có nút đăng xuất.
+- Không cần dán lại firestore.rules.
+
 ## 1.0.0 – 04/12/2026
 - Bản website đầu tiên: đăng nhập Gmail / email + mật khẩu, dữ liệu đồng bộ Firebase.
 - Bảng tuần dạng dòng thời gian theo mức ưu tiên, kéo thả & kéo giãn task, hoàn tác/làm lại.

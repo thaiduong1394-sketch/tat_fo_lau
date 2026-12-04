@@ -29,7 +29,7 @@ Mọi người đăng nhập bằng **Gmail** hoặc **email + mật khẩu**, d
 ### 5. Bật website (GitHub Pages)
 1. Repo này trên GitHub → **Settings → Pages**.
 2. **Source: Deploy from a branch** → Branch **main**, thư mục **/(root)** → **Save**.
-3. Đợi 1–2 phút, website chạy ở: **https://thaiduong1394-sketch.github.io/tat-fo-lau/**
+3. Đợi 1–2 phút, website chạy ở: **https://thaiduong1394-sketch.github.io/tat_fo_lau/**
 
 ## Dùng
 - **Chủ app** là tài khoản Gmail `duongxxx212@gmail.com` (đổi ở `firebase-config.js` – dòng `OWNER_EMAIL` – và trong `firestore.rules`). Chỉ chủ app thấy bảng **Lúa**. Ai tạo bảng là quản lý bảng đó và phân quyền trong **Cài đặt & phân quyền**.
@@ -41,7 +41,7 @@ Mọi người đăng nhập bằng **Gmail** hoặc **email + mật khẩu**, d
 ## Cập nhật phiên bản mới (dữ liệu giữ nguyên)
 Mỗi lần có tính năng mới, Claude gửi file **`Cap_nhat_<phiên bản>.zip`** (VD `Cap_nhat_1.0.1.zip`). Cách cập nhật:
 1. Giải nén file `Cap_nhat_…zip`.
-2. Repo `tat-fo-lau` trên GitHub → **Add file → Upload files** → kéo **tất cả** file vừa giải nén vào → **Commit changes** (file trùng tên sẽ được thay).
+2. Repo `tat_fo_lau` trên GitHub → **Add file → Upload files** → kéo **tất cả** file vừa giải nén vào → **Commit changes** (file trùng tên sẽ được thay).
 3. Đợi 1–2 phút. Ai đang mở website sẽ thấy thông báo **"Đã có bản cập nhật … – Tải lại ngay"**; người mới mở thì vào thẳng bản mới.
 
 An toàn dữ liệu:

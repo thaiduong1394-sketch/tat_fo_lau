@@ -42,8 +42,8 @@
     auth.onAuthStateChanged(u => {
       if (!u) { if (started) { location.reload(); return } showLogin(); return }
       if (started) return; started = true;
-      gate('<div class="gspin"></div><p style="text-align:center">Đang mở bảng việc…</p>');
-      boot(u, fs).catch(e => gate(`<img class="glogo" src="icon-192.png" alt=""><h1>Lỗi kết nối dữ liệu</h1><p>${esc(e && e.message || e)}</p><button class="gbtn" onclick="location.reload()">Thử lại</button>`))
+      gate('<div class="gspin"></div><p style="text-align:center">Đang mở bảng việc…</p><button class="glink" onclick="window.__webSignOut&&window.__webSignOut()" style="margin:6px auto 0;display:block">Đăng xuất, dùng tài khoản khác</button>');
+      boot(u, fs).catch(e => gate(`<img class="glogo" src="icon-192.png" alt=""><h1>Lỗi kết nối dữ liệu</h1><p>${esc(e && e.message || e)}</p><button class="gbtn" onclick="location.reload()">Thử lại</button><button class="glink" onclick="window.__webSignOut&&window.__webSignOut()" style="margin:8px auto 0;display:block">Đăng xuất, dùng tài khoản khác</button>`))
     })
 
     /* ---------- màn hình đăng nhập ---------- */
