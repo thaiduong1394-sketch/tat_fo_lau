@@ -1,0 +1,37 @@
+rules_version = '2';
+// Quy tắc bảo mật cho Bảng việc nhóm – dán toàn bộ file này vào Firebase Console → Firestore Database → Rules → Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Ai được vào app: mọi người đã đăng nhập.
+    // Muốn CHỈ cho người trong nhóm: thay dòng "return request.auth != null;" bằng dòng có danh sách email, ví dụ:
+    //   return request.auth != null && request.auth.token.email in ['ban@gmail.com', 'dongnghiep@gmail.com'];
+    function member() {
+      return request.auth != null;
+    }
+
+    // Bảng "Lúa" (tiền) – chỉ chủ app (duongxxx212@gmail.com, email đã xác minh) đọc/ghi được
+    function owner() {
+      return request.auth != null && request.auth.token.email == 'duongxxx212@gmail.com' && request.auth.token.email_verified == true;
+    }
+    match /data/users/{uid}/{doc=**} {
+      allow read, write: if owner() && request.auth.uid == uid;
+    }
+
+    // Hồ sơ hiển thị (tên, ảnh) – ai trong nhóm cũng xem được, chỉ tự sửa của mình
+    match /profiles/{uid} {
+      allow read: if member();
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+
+    // Dữ liệu dùng chung của nhóm
+    match /boards/{bid}/{rest=**} { allow read, write: if member(); }
+    match /members/{id}           { allow read, write: if member(); }
+    match /notifs/{id}            { allow read, write: if member(); }
+    match /backups/{id}           { allow read, write: if member(); }   // bản sao lưu tự động của các bảng
+    match /presence/{id}          { allow read, write: if member(); }   // ai đang hoạt động
+    match /reqs/{id}              { allow read, write: if member(); }   // yêu cầu xin quyền chỉnh sửa
+    match /meta/{id}              { allow read, write: if member(); }
+    match /tasks/{id}             { allow read, write: if member(); }
+  }
+}
