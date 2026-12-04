@@ -641,13 +641,22 @@ textarea.f{height:74px;padding:10px 12px;resize:vertical}
 .bar .wk *{white-space:nowrap}
 @media (max-width:480px){.bar .wk{font-size:13px}.bar .wk>button:last-child{display:none}}
 @media (max-width:760px){.bar{flex-wrap:wrap!important}.bar .tabs{flex:1 1 100%!important;justify-content:space-between!important}.bar .tools{flex:1 1 100%!important}.bar .tools .wk{flex:1 1 auto}.bar #q:focus,.bar #q:not(:placeholder-shown){width:160px!important}}
+/* màu task theo trạng thái */
+.spl{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:10.5px;padding:0 6px;border-radius:999px;line-height:16px;white-space:nowrap}
+.sp-todo.spl{background:#e2e8f0;color:#475569}.sp-doing.spl{background:#2563ff;color:#fff}.sp-review.spl{background:#f59e0b;color:#fff}.sp-done.spl{background:#16a34a;color:#fff}
+.tbar.mini .spl{display:none}
+.stlg{display:inline-flex;align-items:center;gap:10px;margin-left:6px;font-size:12px;color:var(--mut);font-weight:600}
+.stlg>span{display:inline-flex;align-items:center;gap:4px}.stlg i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.stlg .sp-todo i{background:hsl(215 14% 88%);border:1px solid hsl(215 14% 70%)}.stlg .sp-doing i{background:hsl(217 90% 88%);border:1px solid hsl(217 90% 70%)}
+.stlg .sp-review i{background:hsl(38 95% 88%);border:1px solid hsl(38 95% 65%)}.stlg .sp-done i{background:hsl(145 55% 85%);border:1px solid hsl(145 55% 60%)}
+@media (max-width:900px){.stlg{display:none}}
 </style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#2563ff"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" type="image/png" sizes="32x32" href="icon-32.png"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="firebase-config.js?v=1.0.3"></script>
-<script>window.APP_VERSION="1.0.3"</script>
+<script src="firebase-config.js?v=1.0.4"></script>
+<script>window.APP_VERSION="1.0.4"</script>
 <style>
 #gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:20px;background:radial-gradient(900px 500px at 100% -10%,#fff0cf,transparent 70%),radial-gradient(800px 500px at 0 -10%,#dcebff,transparent 70%),#f6f9ff;font-family:"Be Vietnam Pro",system-ui,sans-serif;color:#0f1b3d}
 #gate[hidden]{display:none}
@@ -665,7 +674,7 @@ textarea.f{height:74px;padding:10px 12px;resize:vertical}
 #upd,.upd{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:300;background:#0f1b3d;color:#fff;border-radius:16px;padding:10px 12px 10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 14px 36px #0f1b3d4d;font:600 14px 'Be Vietnam Pro',system-ui,sans-serif}.upd button{height:36px;border:0;border-radius:11px;padding:0 14px;background:linear-gradient(135deg,#2563ff,#3b9bff);color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .gspin{width:28px;height:28px;border-radius:50%;border:3px solid #dce6f7;border-top-color:#2563ff;animation:gs 0.8s linear infinite;justify-self:center}@keyframes gs{to{transform:rotate(360deg)}}
 </style>
-<script src="web-shim.js?v=1.0.3"></script>
+<script src="web-shim.js?v=1.0.4"></script>
 </head>
 <body>
 <div id="gate"><div class="gcard" id="gcard"><div class="gspin"></div></div></div>
@@ -685,7 +694,7 @@ textarea.f{height:74px;padding:10px 12px;resize:vertical}
       <button role="tab" data-view="week" title="Bảng tuần – ai làm gì, vào ngày nào"><span class="ic" data-ic="cal" data-s="16"></span><span class="tlab">Tuần</span></button>
       <button role="tab" data-view="kanban" title="Việc đang ở bước nào: Cần làm → Đang làm → Chờ duyệt → Xong"><span class="ic" data-ic="cols" data-s="16"></span><span class="tlab">Tiến độ</span></button>
       <button role="tab" data-view="mine" title="Việc của tôi – việc được giao cho bạn ở mọi bảng"><span class="ic" data-ic="target" data-s="16"></span><span class="tlab">Của tôi</span><span class="cnt" id="mineCnt" hidden></span></button>
-      <button role="tab" data-view="out" title="Sản phẩm & tiến độ – kết quả, link sản phẩm của từng người"><span class="ic" data-ic="box" data-s="16"></span><span class="tlab">Sản phẩm</span></button><button role="tab" data-view="stats" title="Thống kê theo tháng"><span class="ic" data-ic="activity" data-s="16"></span><span class="tlab">Thống kê</span></button>
+      <button role="tab" data-view="out" title="Sản phẩm & tiến độ – kết quả, link sản phẩm của từng người"><span class="ic" data-ic="box" data-s="16"></span><span class="tlab">Sản phẩm</span></button>
       <button role="tab" data-view="money" title="Lúa – bảng riêng tư: ghi tiền mỗi việc được order, tổng kết theo tháng/năm, xuất Excel"><span class="ic" data-ic="rice" data-s="16"></span><span class="tlab">Lúa</span><span class="ic tlk" data-ic="lock" data-s="12"></span></button>
     </div>
     <div class="tools">
@@ -826,6 +835,7 @@ const ico=(n,sz=16,sw=2.6)=>`<span class="ic"><svg width="${sz}" height="${sz}" 
 document.querySelectorAll('[data-ic]').forEach(e=>{e.outerHTML=ico(e.dataset.ic,+e.dataset.s||16)});
 const PRIO=[{k:0,n:'Khẩn cấp',c:'var(--p0)',i:'bell'},{k:1,n:'Cao',c:'var(--p1)',i:'up2'},{k:2,n:'Trung bình',c:'var(--p2)',i:'eq'},{k:3,n:'Thấp',c:'var(--p3)',i:'down'}];
 const prB=(p,sz)=>`<span class="pr${p.k===0?' urg':''}" style="background:${p.c};color:#fff">${ico(p.i,sz||11,3)}${p.n}</span>`;
+const STH={todo:[215,14],doing:[217,90],review:[38,95],done:[145,55]};
 const STAT=[{k:'todo',n:'Cần làm',c:'var(--s0)',i:'todo'},{k:'doing',n:'Đang làm',c:'var(--s1)',i:'doing'},{k:'review',n:'Chờ duyệt',c:'var(--s2)',i:'review'},{k:'done',n:'Xong',c:'var(--s3)',i:'done'}];
 const stB=(s,sz)=>`<span class="stt" style="color:${s.c}">${ico(s.i,sz||12,2.8)}<b style="color:var(--ink);font-weight:600">${s.n}</b></span>`;
 const ordName=t=>t.ord?nm(t.ord):(t.ordTxt||'');
@@ -848,7 +858,7 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 let U=null,DB=null,me=null,meId=null,isOwner=false,platWrite=true,names={};
 let boards={},members={},tasksBy={},unsubs={},firstBy={};
 let cb=null,view='week',wk=monday(today()),nW=2,fp=new Set(),fpe='',q='',editing=null,LOCAL=false;
-try{const v=localStorage.getItem('team.view');if(['week','kanban','mine','out','money','stats'].includes(v))view=v;cb=localStorage.getItem('team.board')}catch(e){}
+try{const v=localStorage.getItem('team.view');if(['week','kanban','mine','out','money'].includes(v))view=v;cb=localStorage.getItem('team.board')}catch(e){}
 
 /* ---------- roles ---------- */
 function roleIn(b,id){if(!b)return'none';if(LOCAL)return'admin';if(id&&id===meId&&isOwner)return'admin';if(b.owner&&b.owner===id)return'admin';const r=b.roles&&b.roles[id];return r||b.def||'edit'}
@@ -1265,7 +1275,7 @@ function render(){
   const urgN=all.filter(t=>+t.p===0&&t.st!=='done').length;
   $('stats').innerHTML=b?[[inWeek.length,'task tuần này','list'],[inWeek.length?Math.round(done/inWeek.length*100)+'%':'—','đã xong','done'],[urgN,'khẩn cấp','bell',urgN>0],[all.filter(t=>t.st==='doing').length,'đang làm','doing'],[all.filter(t=>t.st==='review').length,'chờ duyệt','review'],[all.filter(isOver).length,'quá hạn','alert']].map(([x,s,i,hot])=>`<div class="st${hot?' hot':''}"><b class="sth">${ico(i,16,2.8)}${x}</b><span>${s}</span></div>`).join(''):'';
   const myOpen=meId?listAll().filter(t=>t.who===meId&&t.st!=='done').length:0;$('mineCnt').hidden=!myOpen;$('mineCnt').textContent=myOpen;
-  $('fprio').innerHTML='<span class="meta" style="align-self:center;margin-right:2px">Ưu tiên:</span>'+PRIO.map(p=>`<button class="chip${p.k===0?' urgc':''}" data-fp="${p.k}" aria-pressed="${fp.has(p.k)}" style="${fp.has(p.k)?'':'color:'+p.c}">${p.k===0?`<span class="pr urg" style="background:none;padding:0;color:inherit">${ico(p.i,14,2.8)}</span>`:ico(p.i,14,2.8)}<span style="color:${fp.has(p.k)?'#fff':'var(--ink)'}">${p.n}</span></button>`).join('')+`<span class="fpsep"></span><button class="chip hdc" data-hd="1" aria-pressed="${hideDone}" title="Gom các task đã xong thành 1 dòng nhỏ trong Bảng tuần">${ico('check',14,3)}Thu gọn việc đã xong</button>`+(board()&&canEditB(board())?`<button class="chip aic" data-ai="1" title="Phân tích năng lực từng người và xếp lại lịch cho việc chưa xong">${ico('spark',14,2.4)}AI xếp lịch</button>`:'');
+  $('fprio').innerHTML='<span class="meta" style="align-self:center;margin-right:2px">Ưu tiên:</span>'+PRIO.map(p=>`<button class="chip${p.k===0?' urgc':''}" data-fp="${p.k}" aria-pressed="${fp.has(p.k)}" style="${fp.has(p.k)?'':'color:'+p.c}">${p.k===0?`<span class="pr urg" style="background:none;padding:0;color:inherit">${ico(p.i,14,2.8)}</span>`:ico(p.i,14,2.8)}<span style="color:${fp.has(p.k)?'#fff':'var(--ink)'}">${p.n}</span></button>`).join('')+`<span class="fpsep"></span><button class="chip hdc" data-hd="1" aria-pressed="${hideDone}" title="Gom các task đã xong thành 1 dòng nhỏ trong Bảng tuần">${ico('check',14,3)}Thu gọn việc đã xong</button>`+`<span class="stlg" title="Màu thanh task theo trạng thái">${STAT.map(x=>`<span class="sp-${x.k}"><i></i>${x.n}</span>`).join('')}</span>`+(board()&&canEditB(board())?`<button class="chip aic" data-ai="1" title="Phân tích năng lực từng người và xếp lại lịch cho việc chưa xong">${ico('spark',14,2.4)}AI xếp lịch</button>`:'');
   renderMenu();
   mSyncSoon();
   if(view==='money'){$('fprio').hidden=true;$('fab').hidden=true;$('roNote').hidden=true;renderMoney();return}
@@ -1279,8 +1289,8 @@ function chip(t,edit){const p=pr(t.p),s=sta(t.st),l=safeUrl(t.link);
 const TBC=[[205,85],[150,60],[28,90],[275,70],[340,75],[175,65],[48,90],[230,70],[0,75],[95,50],[310,60],[190,80],[18,80],[255,65],[130,55],[60,85]];
 function tbHue(id){let h=0;const x=String(id||'');for(let i=0;i<x.length;i++)h=(h*31+x.charCodeAt(i))>>>0;return TBC[h%TBC.length]}
 let lastMoved=null,lastMovedT=0;
-function bar(o,edit){const[hu,sa]=tbHue(o.t.cid);const t=o.t,P=pr(t.p),s=sta(t.st),n=spanDays(tS(t),t.date),ov=isOver(t);
-  const pop=false;return`<div class="tbar${pop?' pop':''}${o.mini?' mini':''}${o.b-o.a<1?' s1':''}${t.st==='done'?' done':''}${ov?' over':''}${o.cl?' cl':''}${o.cr?' cr':''}" style="grid-column:${o.a+2}/${o.b+3};grid-row:${o.L+1};--pc:${P.c};--h:${hu};--s:${sa}%" data-open="${esc(t.cid)}" ${edit?'data-drag="1"':''} data-span="${o.b-o.a+1}" data-off="${o.off||0}" role="button" tabindex="0" title="${esc(t.title)} · ${esc(dmy(tS(t)))}${n>1?' → '+esc(dmy(t.date)):''}">${edit?'<span class="rz l" data-rz="l"></span>':''}${t.who?avatar(t.who,'mini'):''}<span class="bx"><span class="bt">${esc(t.title)}</span><span class="bm">${t.time?`<span>${ico('clock',11,2.6)}${esc(t.time)}</span>`:''}${(()=>{const c=Object.values(t.cl||{});if(!c.length)return'';const dn=c.filter(x=>x.ok).length;return`<span class="clp${dn===c.length?' all':''}">${ico('check',11,3)}${dn}/${c.length}</span>`})()}${n>1?`<span>${n} ngày</span>`:''}${ov?`<span style="color:#dc2626">${ico('alert',11,2.8)}trễ</span>`:''}<span style="color:${s.c}" title="${esc(s.n)}">${ico(s.i,12,2.8)}</span></span></span>${edit?'<span class="rz r" data-rz="r"></span>':''}</div>`}
+function bar(o,edit){const t=o.t,[hu,sa]=STH[t.st]||STH.todo,P=pr(t.p),s=sta(t.st),n=spanDays(tS(t),t.date),ov=isOver(t);
+  const pop=false;return`<div class="tbar${pop?' pop':''}${o.mini?' mini':''}${o.b-o.a<1?' s1':''}${t.st==='done'?' done':''}${ov?' over':''}${o.cl?' cl':''}${o.cr?' cr':''}" style="grid-column:${o.a+2}/${o.b+3};grid-row:${o.L+1};--pc:${P.c};--h:${hu};--s:${sa}%" data-open="${esc(t.cid)}" ${edit?'data-drag="1"':''} data-span="${o.b-o.a+1}" data-off="${o.off||0}" role="button" tabindex="0" title="${esc(t.title)} · ${esc(dmy(tS(t)))}${n>1?' → '+esc(dmy(t.date)):''}">${edit?'<span class="rz l" data-rz="l"></span>':''}${t.who?avatar(t.who,'mini'):''}<span class="bx"><span class="bt">${esc(t.title)}</span><span class="bm">${t.time?`<span>${ico('clock',11,2.6)}${esc(t.time)}</span>`:''}${(()=>{const c=Object.values(t.cl||{});if(!c.length)return'';const dn=c.filter(x=>x.ok).length;return`<span class="clp${dn===c.length?' all':''}">${ico('check',11,3)}${dn}/${c.length}</span>`})()}${n>1?`<span>${n} ngày</span>`:''}${ov?`<span style="color:#dc2626">${ico('alert',11,2.8)}trễ</span>`:''}<span class="spl sp-${esc(t.st||'todo')}">${ico(s.i,11,3)}${esc(s.n)}</span></span></span>${edit?'<span class="rz r" data-rz="r"></span>':''}</div>`}
 function wkName(ws){const n=Math.round((parse(ws)-parse(monday(today())))/(7*864e5));
   return n===0?'Tuần này':n===1?'Tuần sau':n===-1?'Tuần trước':n>1?n+' tuần nữa':(-n)+' tuần trước'}
 function renderWeek(all){if(Date.now()<animUntil){clearTimeout(renderWeek._t);renderWeek._t=setTimeout(()=>render(),animUntil-Date.now()+20);return}

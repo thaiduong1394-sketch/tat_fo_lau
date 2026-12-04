@@ -1,5 +1,10 @@
 # Nhật ký cập nhật – Tát Fờ Lâu (website)
 
+## 1.0.4 – 04/12/2026
+- Màu thanh task trên Bảng tuần theo trạng thái: xám = Cần làm, xanh dương = Đang làm, vàng cam = Chờ duyệt, xanh lá mờ = Xong; mỗi thanh có nhãn trạng thái, kèm chú thích màu cạnh bộ lọc ưu tiên.
+- Bỏ tab Thống kê.
+- Không cần dán lại firestore.rules.
+
 ## 1.0.3 – 04/12/2026
 - Tóm tắt buổi sáng: mở app lần đầu mỗi ngày hiện việc quá hạn / làm hôm nay / ngày mai hết hạn (xem lại trong nút tài khoản → "Xem việc hôm nay").
 - Nhắc hạn tự động: người làm nhận thông báo khi việc còn 1 ngày tới hạn và khi đã quá hạn.
